@@ -12,7 +12,7 @@ services:
     container_name: rtl_433
     restart: always
     privileged: true
-    command: "-F mqtt://mqtt:1883 -f 434.0M -Y autolevel -M level -M noise -d 0" #-Y classic" # -s 1000k"
+    command: "-d 1 -F mqtt://mqtt:1883 -f 434.0M -Y autolevel -M level -M noise" #-Y classic" # -s 1000k"
 #    command: "-F mqtt://mqtt:1883 -f 868.5M -Y autolevel -M level -M noise" #-Y classic" # -s 1000k"
     logging: *common-logging
   rtl_868:
@@ -20,7 +20,7 @@ services:
     container_name: rtl_868
     restart: always
     privileged: true
-    command: "-F mqtt://mqtt:1883 -F log -f 868.4M -s 250k -Y autolevel -M level -M noise -d 1" #-Y classic" # -s 1000k"
+    command: "-d 0 -F mqtt://mqtt:1883 -F log -f 868.4M -s 250k -Y autolevel -M level -M noise" #-Y classic" # -s 1000k"
 #    command: "-F mqtt://mqtt:1883 -f 868.5M -Y autolevel -M level -M noise" #-Y classic" # -s 1000k"
     logging: *common-logging
   pihole:
@@ -236,7 +236,7 @@ services:
     env_file:
       - ./secrets/teslamate
   prom433:
-    image: "andrewjw/prom433:4.1.1"
+    image: "andrewjw/prom433:4.1.2"
     container_name: prom433
     restart: always
     ports:
