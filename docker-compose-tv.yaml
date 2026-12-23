@@ -64,6 +64,12 @@ services:
     networks:
       - minepanel-network
     restart: always
+  mcxboxbroadcast:
+   container_name: mcxboxbroadcast
+   image: ghcr.io/mcxboxbroadcast/standalone:latest
+   volumes:
+     - ./mcxboxbroadcast:/opt/app/config
+   restart: always
 
 networks:
   minepanel-network:

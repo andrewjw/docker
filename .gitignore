@@ -29,3 +29,7 @@ teslamate/
 unifi-os-server/
 unifi/
 unpoller/
+mcxboxbroadcast/logs/
+mcxboxbroadcast/cache/
+minepanel/
+servers/
