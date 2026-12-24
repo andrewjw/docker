@@ -332,6 +332,7 @@ services:
     volumes:
       - /volume1/photo_immich:/data
       - /volume1/photo:/mnt/media/photo
+      - ./immich_cache:/cache
       - /etc/localtime:/etc/localtime:ro
     ports:
       - '2283:2283'
@@ -363,7 +364,7 @@ services:
 
   immich-database:
     container_name: immich_postgres
-    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     env_file:
       - ./secrets/immich
     volumes:
